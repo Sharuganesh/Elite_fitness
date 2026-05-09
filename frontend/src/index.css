@@ -8,6 +8,8 @@ html, body, #root {
   background-color: #0A0A0A;
   color: #ffffff;
   scroll-behavior: smooth;
+  -webkit-tap-highlight-color: transparent;
+  overscroll-behavior-y: none;
 }
 
 body {
@@ -16,6 +18,7 @@ body {
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   overflow-x: hidden;
+  text-rendering: optimizeLegibility;
 }
 
 .font-display {
@@ -83,10 +86,14 @@ body {
 }
 
 .glass {
-  background: rgba(20, 20, 20, 0.55);
-  backdrop-filter: blur(18px);
-  -webkit-backdrop-filter: blur(18px);
+  background: rgba(15, 15, 15, 0.7);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
   border: 1px solid rgba(212,175,55,0.18);
+}
+
+@media (max-width: 640px) {
+  .glass { backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); }
 }
 
 .grain::before {
@@ -113,6 +120,7 @@ body {
 .marquee-track {
   display: flex;
   animation: marquee 35s linear infinite;
+  will-change: transform;
 }
 @keyframes marquee {
   from { transform: translateX(0); }

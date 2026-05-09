@@ -21,7 +21,7 @@ export default function Navbar({ onBookTrial }) {
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 30);
     onScroll();
-    window.addEventListener("scroll", onScroll);
+    window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
@@ -31,21 +31,21 @@ export default function Navbar({ onBookTrial }) {
       initial={{ y: -80, opacity: 0 }}
       animate={{ y: 0, opacity: 1 }}
       transition={{ duration: 0.7, ease: "easeOut" }}
-      className={`fixed top-0 inset-x-0 z-50 transition-all duration-300 ${
-        scrolled ? "glass border-b border-[#D4AF37]/20" : "bg-transparent"
+      className={`fixed top-0 inset-x-0 z-50 transition-colors duration-300 ${
+        scrolled ? "glass border-b border-[#D4AF37]/20" : "bg-black/30 backdrop-blur-sm"
       }`}
     >
-      <div className="max-w-7xl mx-auto px-5 md:px-8 flex items-center justify-between h-16 md:h-20">
-        <a href="#home" data-testid="nav-logo" className="flex items-center gap-3">
-          <div className="w-10 h-10 md:w-12 md:h-12 rounded-full bg-white/95 ring-2 ring-[#D4AF37]/60 overflow-hidden">
+      <div className="max-w-7xl mx-auto px-4 sm:px-5 md:px-8 flex items-center justify-between h-16 md:h-20">
+        <a href="#home" data-testid="nav-logo" className="flex items-center gap-2 sm:gap-3 min-w-0">
+          <div className="w-9 h-9 sm:w-10 sm:h-10 md:w-12 md:h-12 rounded-full bg-white/95 ring-2 ring-[#D4AF37]/60 overflow-hidden shrink-0">
             <img src={SITE.logo} alt="Elite Fitness Studio" className="w-full h-full object-cover" />
           </div>
-          <div className="leading-tight">
-            <div className="font-display text-lg md:text-xl tracking-wider">
+          <div className="leading-tight min-w-0">
+            <div className="font-display text-base sm:text-lg md:text-xl tracking-wider truncate">
               <span className="text-white">ELITE</span>{" "}
               <span className="text-gold-gradient">FITNESS</span>
             </div>
-            <div className="text-[10px] md:text-xs uppercase tracking-[0.25em] text-[#D4AF37]/80">
+            <div className="text-[9px] sm:text-[10px] md:text-xs uppercase tracking-[0.25em] text-[#D4AF37]/80 truncate">
               Studio · Kovilpatti
             </div>
           </div>
@@ -65,28 +65,30 @@ export default function Navbar({ onBookTrial }) {
           ))}
         </nav>
 
-        <div className="flex items-center gap-2 md:gap-3">
+        <div className="flex items-center gap-2 shrink-0">
           <a
             href={SITE.phoneHref}
+            aria-label="Call"
             data-testid="nav-call-btn"
             className="hidden sm:inline-flex items-center gap-2 px-3 py-2 rounded-full border border-[#D4AF37]/40 text-[#D4AF37] hover:bg-[#D4AF37]/10 transition-all text-xs uppercase tracking-widest"
           >
-            <Phone className="w-3.5 h-3.5" /> Call
+            <Phone className="w-3.5 h-3.5" /> <span className="hidden md:inline">Call</span>
           </a>
           <button
             data-testid="nav-book-trial-btn"
             onClick={onBookTrial}
-            className="hidden md:inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#D4AF37] text-black font-semibold text-xs uppercase tracking-widest hover:bg-[#F3CB47] hover:scale-[1.03] transition-all gold-glow"
+            className="hidden md:inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#D4AF37] text-black font-semibold text-xs uppercase tracking-widest hover:bg-[#F3CB47] transition-colors gold-glow"
           >
             Book Free Trial
           </button>
           <button
+            type="button"
             aria-label="Toggle menu"
             data-testid="nav-mobile-toggle"
-            className="lg:hidden text-white p-2 rounded-md hover:bg-white/5"
+            className="lg:hidden text-white p-2 rounded-md border border-white/10 bg-white/5 hover:bg-white/10"
             onClick={() => setOpen((v) => !v)}
           >
-            {open ? <X /> : <Menu />}
+            {open ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
           </button>
         </div>
       </div>
@@ -97,16 +99,17 @@ export default function Navbar({ onBookTrial }) {
             initial={{ height: 0, opacity: 0 }}
             animate={{ height: "auto", opacity: 1 }}
             exit={{ height: 0, opacity: 0 }}
-            className="lg:hidden overflow-hidden glass border-t border-[#D4AF37]/20"
+            transition={{ duration: 0.25 }}
+            className="lg:hidden overflow-hidden bg-black/95 border-t border-[#D4AF37]/20"
           >
-            <div className="px-6 py-6 flex flex-col gap-4">
+            <div className="px-6 py-5 flex flex-col gap-3">
               {links.map((l) => (
                 <a
                   key={l.href}
                   href={l.href}
                   onClick={() => setOpen(false)}
                   data-testid={`mobile-nav-${l.label.toLowerCase()}`}
-                  className="text-sm uppercase tracking-widest text-white/85 hover:text-[#D4AF37]"
+                  className="text-sm uppercase tracking-widest text-white/85 hover:text-[#D4AF37] py-2 border-b border-white/5"
                 >
                   {l.label}
                 </a>

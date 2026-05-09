@@ -1,7 +1,6 @@
-import React, { useEffect, useState } from "react";
+import React, { useState } from "react";
 import "@/App.css";
 import { BrowserRouter, Routes, Route } from "react-router-dom";
-import Lenis from "lenis";
 import { Toaster } from "sonner";
 
 import Navbar from "./components/Navbar";
@@ -25,19 +24,6 @@ import BookTrialDialog from "./components/BookTrialDialog";
 
 function HomePage() {
   const [trialOpen, setTrialOpen] = useState(false);
-
-  useEffect(() => {
-    const lenis = new Lenis({ duration: 1.1, smoothWheel: true });
-    function raf(time) {
-      lenis.raf(time);
-      requestAnimationFrame(raf);
-    }
-    const id = requestAnimationFrame(raf);
-    return () => {
-      cancelAnimationFrame(id);
-      lenis.destroy();
-    };
-  }, []);
 
   const openTrial = () => setTrialOpen(true);
 

@@ -26,19 +26,21 @@ export default function Pricing({ onJoinClick }) {
         />
 
         <Tabs value={tab} onValueChange={setTab} className="mt-10">
-          <TabsList className="mx-auto flex justify-center gap-1 bg-[#141414] border border-white/10 rounded-full p-1.5 h-auto" data-testid="pricing-tabs">
-            {tabs.map((t) => (
-              <TabsTrigger
-                key={t.key}
-                value={t.key}
-                data-testid={`pricing-tab-${t.key}`}
-                className="rounded-full px-4 md:px-5 py-2 text-xs md:text-sm uppercase tracking-widest text-white/70 data-[state=active]:bg-[#D4AF37] data-[state=active]:text-black data-[state=active]:font-bold transition-all"
-              >
-                {t.label}
-                {t.save && <span className="ml-2 text-[10px] text-[#D4AF37] data-[state=active]:text-black/80">{t.save}</span>}
-              </TabsTrigger>
-            ))}
-          </TabsList>
+          <div className="overflow-x-auto -mx-4 px-4 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+            <TabsList className="mx-auto flex w-max sm:w-auto justify-center gap-1 bg-[#141414] border border-white/10 rounded-full p-1.5 h-auto" data-testid="pricing-tabs">
+              {tabs.map((t) => (
+                <TabsTrigger
+                  key={t.key}
+                  value={t.key}
+                  data-testid={`pricing-tab-${t.key}`}
+                  className="rounded-full px-4 md:px-5 py-2 text-xs md:text-sm uppercase tracking-widest text-white/70 data-[state=active]:bg-[#D4AF37] data-[state=active]:text-black data-[state=active]:font-bold transition-colors whitespace-nowrap"
+                >
+                  {t.label}
+                  {t.save && <span className="ml-2 text-[10px] text-[#D4AF37] data-[state=active]:text-black/80">{t.save}</span>}
+                </TabsTrigger>
+              ))}
+            </TabsList>
+          </div>
 
           {tabs.map((t) => (
             <TabsContent key={t.key} value={t.key} className="mt-12">
