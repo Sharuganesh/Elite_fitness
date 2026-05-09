@@ -12,6 +12,11 @@ html, body, #root {
   overscroll-behavior-y: none;
 }
 
+/* Offset anchored sections from the fixed navbar */
+section[id] {
+  scroll-margin-top: 80px;
+}
+
 body {
   margin: 0;
   font-family: 'Manrope', system-ui, sans-serif;

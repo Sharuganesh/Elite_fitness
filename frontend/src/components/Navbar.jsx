@@ -107,7 +107,16 @@ export default function Navbar({ onBookTrial }) {
                 <a
                   key={l.href}
                   href={l.href}
-                  onClick={() => setOpen(false)}
+                  onClick={(e) => {
+                    e.preventDefault();
+                    const id = l.href.replace("#", "");
+                    const el = document.getElementById(id);
+                    setOpen(false);
+                    setTimeout(() => {
+                      if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+                      else window.location.hash = l.href;
+                    }, 220);
+                  }}
                   data-testid={`mobile-nav-${l.label.toLowerCase()}`}
                   className="text-sm uppercase tracking-widest text-white/85 hover:text-[#D4AF37] py-2 border-b border-white/5"
                 >
